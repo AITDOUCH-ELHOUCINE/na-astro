@@ -69,8 +69,8 @@
   });
   const std = o => new THREE.MeshStandardMaterial(o);
   const MAT = {
-    site: std({ color: 0xd9d6cc, roughness: 1 }),
-    concrete: std({ map: flakes('#bdbab1', ['#aaa79e', '#cbc8c0', '#b3b0a7'], 700), roughness: 0.95 }),
+    site: std({ color: 0x1b1e20, roughness: 1 }),
+    concrete: std({ map: flakes('#4f4f4a', ['#45453f', '#5b5b52', '#48483f'], 700), roughness: 0.95 }),
     steel: std({ color: 0x35434f, metalness: 0.65, roughness: 0.38 }),
     plate: std({ color: 0x57646f, metalness: 0.7, roughness: 0.35 }),
     bolt: std({ color: 0xc9ced2, metalness: 0.9, roughness: 0.3 }),
