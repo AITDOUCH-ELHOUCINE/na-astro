@@ -1,0 +1,23 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check local links and files
+        run: python3 deploy/check.py
+      - name: Build the image and smoke test it
+        run: |
+          docker build -t na-structures-web:ci .
+          docker run -d --name smoke -p 127.0.0.1:8098:80 na-structures-web:ci
+          curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-all-errors -o /dev/null http://127.0.0.1:8098/index.html
